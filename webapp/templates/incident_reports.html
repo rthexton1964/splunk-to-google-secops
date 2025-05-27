@@ -1,0 +1,551 @@
+{% extends "base.html" %}
+
+{% block title %}Incident Reports - Security Operations{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1><i class="fas fa-exclamation-triangle me-3"></i>Security Incident Reports</h1>
+        <p class="lead">Monitor and analyze security incidents detected by the MCP agent</p>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <!-- Incident Overview -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="metric-card text-center">
+                <div class="metric-value text-danger">23</div>
+                <div class="metric-label">Critical Incidents</div>
+                <div class="mt-2">
+                    <i class="fas fa-arrow-up text-danger"></i>
+                    <small class="text-danger">+3 from yesterday</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card text-center">
+                <div class="metric-value text-warning">47</div>
+                <div class="metric-label">High Priority</div>
+                <div class="mt-2">
+                    <i class="fas fa-arrow-down text-success"></i>
+                    <small class="text-success">-5 from yesterday</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card text-center">
+                <div class="metric-value text-info">156</div>
+                <div class="metric-label">Medium Priority</div>
+                <div class="mt-2">
+                    <i class="fas fa-arrow-up text-warning"></i>
+                    <small class="text-warning">+12 from yesterday</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card text-center">
+                <div class="metric-value text-success">1,247</div>
+                <div class="metric-label">Resolved</div>
+                <div class="mt-2">
+                    <i class="fas fa-arrow-up text-success"></i>
+                    <small class="text-success">+89 from yesterday</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Incident Timeline Chart -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Incident Timeline (Last 7 Days)</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="incidentChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Filters and Search -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filters & Search</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label for="severityFilter" class="form-label">Severity</label>
+                            <select class="form-select" id="severityFilter">
+                                <option value="">All Severities</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="statusFilter" class="form-label">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="open">Open</option>
+                                <option value="investigating">Investigating</option>
+                                <option value="resolved">Resolved</option>
+                                <option value="false_positive">False Positive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="categoryFilter" class="form-label">Category</label>
+                            <select class="form-select" id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="malware">Malware</option>
+                                <option value="phishing">Phishing</option>
+                                <option value="lateral_movement">Lateral Movement</option>
+                                <option value="data_exfiltration">Data Exfiltration</option>
+                                <option value="privilege_escalation">Privilege Escalation</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchInput" class="form-label">Search</label>
+                            <input type="text" class="form-control" id="searchInput" placeholder="Search incidents...">
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <button class="btn btn-primary me-2" id="applyFilters">
+                                <i class="fas fa-search me-1"></i>Apply Filters
+                            </button>
+                            <button class="btn btn-secondary" id="clearFilters">
+                                <i class="fas fa-times me-1"></i>Clear All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Active Incidents -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Active Incidents</h5>
+                    <div>
+                        <button class="btn btn-sm btn-success me-2" id="refreshIncidents">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                        <button class="btn btn-sm btn-primary" id="exportIncidents">
+                            <i class="fas fa-download me-1"></i>Export
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="incidentsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Severity</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Affected Host</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incidentsTableBody">
+                                <!-- Incidents will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MITRE ATT&CK Mapping -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-crosshairs me-2"></i>MITRE ATT&CK Mapping</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="metric-card text-center">
+                                <div class="metric-value">12</div>
+                                <div class="metric-label">Tactics Detected</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card text-center">
+                                <div class="metric-value">34</div>
+                                <div class="metric-label">Techniques Identified</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card text-center">
+                                <div class="metric-value">67</div>
+                                <div class="metric-label">Sub-techniques</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6>Most Common Attack Patterns</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <canvas id="tacticsChart" height="200"></canvas>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="list-group">
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        T1059 - Command and Scripting Interpreter
+                                        <span class="badge bg-danger rounded-pill">15</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        T1055 - Process Injection
+                                        <span class="badge bg-warning rounded-pill">12</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        T1003 - OS Credential Dumping
+                                        <span class="badge bg-warning rounded-pill">8</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        T1071 - Application Layer Protocol
+                                        <span class="badge bg-info rounded-pill">7</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        T1566 - Phishing
+                                        <span class="badge bg-info rounded-pill">6</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Incident Detail Modal -->
+<div class="modal fade" id="incidentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="incidentModalTitle">Incident Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="incidentModalBody">
+                <!-- Incident details will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="updateIncidentStatus">Update Status</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sample incident data
+    const incidents = [
+        {
+            id: 'INC-2024-001',
+            severity: 'critical',
+            title: 'Suspicious PowerShell Execution',
+            category: 'malware',
+            host: 'WORKSTATION-001',
+            status: 'investigating',
+            created: '2024-01-15 14:30:22',
+            description: 'Detected obfuscated PowerShell script execution with potential malicious intent.',
+            mitre_tactic: 'Execution',
+            mitre_technique: 'T1059.001'
+        },
+        {
+            id: 'INC-2024-002',
+            severity: 'high',
+            title: 'Lateral Movement Detected',
+            category: 'lateral_movement',
+            host: 'SERVER-DB-01',
+            status: 'open',
+            created: '2024-01-15 13:45:15',
+            description: 'Unusual network connections suggesting lateral movement activity.',
+            mitre_tactic: 'Lateral Movement',
+            mitre_technique: 'T1021'
+        },
+        {
+            id: 'INC-2024-003',
+            severity: 'medium',
+            title: 'Phishing Email Detected',
+            category: 'phishing',
+            host: 'MAIL-SERVER-01',
+            status: 'resolved',
+            created: '2024-01-15 12:20:08',
+            description: 'Malicious email attachment blocked by security controls.',
+            mitre_tactic: 'Initial Access',
+            mitre_technique: 'T1566.001'
+        },
+        {
+            id: 'INC-2024-004',
+            severity: 'high',
+            title: 'Privilege Escalation Attempt',
+            category: 'privilege_escalation',
+            host: 'WORKSTATION-045',
+            status: 'investigating',
+            created: '2024-01-15 11:15:33',
+            description: 'User account attempting to escalate privileges using known exploit.',
+            mitre_tactic: 'Privilege Escalation',
+            mitre_technique: 'T1068'
+        },
+        {
+            id: 'INC-2024-005',
+            severity: 'critical',
+            title: 'Data Exfiltration Activity',
+            category: 'data_exfiltration',
+            host: 'FILE-SERVER-02',
+            status: 'open',
+            created: '2024-01-15 10:30:45',
+            description: 'Large volume of sensitive data being transferred to external location.',
+            mitre_tactic: 'Exfiltration',
+            mitre_technique: 'T1041'
+        }
+    ];
+    
+    // Initialize charts
+    initializeIncidentChart();
+    initializeTacticsChart();
+    
+    // Populate incidents table
+    populateIncidentsTable(incidents);
+    
+    // Event listeners
+    document.getElementById('applyFilters').addEventListener('click', applyFilters);
+    document.getElementById('clearFilters').addEventListener('click', clearFilters);
+    document.getElementById('refreshIncidents').addEventListener('click', refreshIncidents);
+    document.getElementById('exportIncidents').addEventListener('click', exportIncidents);
+    
+    function initializeIncidentChart() {
+        const ctx = document.getElementById('incidentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan 9', 'Jan 10', 'Jan 11', 'Jan 12', 'Jan 13', 'Jan 14', 'Jan 15'],
+                datasets: [{
+                    label: 'Critical',
+                    data: [12, 15, 18, 14, 20, 23, 23],
+                    borderColor: '#dc3545',
+                    backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'High',
+                    data: [25, 30, 28, 35, 40, 52, 47],
+                    borderColor: '#ffc107',
+                    backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Medium',
+                    data: [45, 52, 48, 65, 70, 144, 156],
+                    borderColor: '#17a2b8',
+                    backgroundColor: 'rgba(23, 162, 184, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+    
+    function initializeTacticsChart() {
+        const ctx = document.getElementById('tacticsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Execution', 'Persistence', 'Privilege Escalation', 'Defense Evasion', 'Credential Access', 'Discovery', 'Lateral Movement', 'Collection', 'Exfiltration'],
+                datasets: [{
+                    data: [15, 8, 12, 6, 10, 4, 7, 3, 5],
+                    backgroundColor: [
+                        '#A100FF',
+                        '#0066CC',
+                        '#FF6B35',
+                        '#00D4AA',
+                        '#7B2CBF',
+                        '#3399FF',
+                        '#E55A00',
+                        '#00B894',
+                        '#C77DFF'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+    
+    function populateIncidentsTable(incidentsData) {
+        const tbody = document.getElementById('incidentsTableBody');
+        tbody.innerHTML = '';
+        
+        incidentsData.forEach(incident => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${incident.id}</strong></td>
+                <td><span class="badge bg-${getSeverityColor(incident.severity)}">${incident.severity.toUpperCase()}</span></td>
+                <td>${incident.title}</td>
+                <td>${incident.category.replace('_', ' ').toUpperCase()}</td>
+                <td>${incident.host}</td>
+                <td><span class="badge bg-${getStatusColor(incident.status)}">${incident.status.replace('_', ' ').toUpperCase()}</span></td>
+                <td>${incident.created}</td>
+                <td>
+                    <button class="btn btn-sm btn-primary" onclick="viewIncident('${incident.id}')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-warning" onclick="editIncident('${incident.id}')">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+    
+    function getSeverityColor(severity) {
+        switch(severity) {
+            case 'critical': return 'danger';
+            case 'high': return 'warning';
+            case 'medium': return 'info';
+            case 'low': return 'secondary';
+            default: return 'secondary';
+        }
+    }
+    
+    function getStatusColor(status) {
+        switch(status) {
+            case 'open': return 'danger';
+            case 'investigating': return 'warning';
+            case 'resolved': return 'success';
+            case 'false_positive': return 'secondary';
+            default: return 'secondary';
+        }
+    }
+    
+    function applyFilters() {
+        const severity = document.getElementById('severityFilter').value;
+        const status = document.getElementById('statusFilter').value;
+        const category = document.getElementById('categoryFilter').value;
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        
+        let filteredIncidents = incidents.filter(incident => {
+            return (!severity || incident.severity === severity) &&
+                   (!status || incident.status === status) &&
+                   (!category || incident.category === category) &&
+                   (!search || incident.title.toLowerCase().includes(search) || 
+                    incident.host.toLowerCase().includes(search) ||
+                    incident.id.toLowerCase().includes(search));
+        });
+        
+        populateIncidentsTable(filteredIncidents);
+    }
+    
+    function clearFilters() {
+        document.getElementById('severityFilter').value = '';
+        document.getElementById('statusFilter').value = '';
+        document.getElementById('categoryFilter').value = '';
+        document.getElementById('searchInput').value = '';
+        populateIncidentsTable(incidents);
+    }
+    
+    function refreshIncidents() {
+        // Simulate refresh
+        const refreshBtn = document.getElementById('refreshIncidents');
+        const originalText = refreshBtn.innerHTML;
+        refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Refreshing...';
+        refreshBtn.disabled = true;
+        
+        setTimeout(() => {
+            refreshBtn.innerHTML = originalText;
+            refreshBtn.disabled = false;
+            populateIncidentsTable(incidents);
+        }, 2000);
+    }
+    
+    function exportIncidents() {
+        // Simulate export
+        const exportBtn = document.getElementById('exportIncidents');
+        const originalText = exportBtn.innerHTML;
+        exportBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Exporting...';
+        exportBtn.disabled = true;
+        
+        setTimeout(() => {
+            exportBtn.innerHTML = originalText;
+            exportBtn.disabled = false;
+            alert('Incidents exported successfully!');
+        }, 2000);
+    }
+    
+    // Global functions for incident actions
+    window.viewIncident = function(incidentId) {
+        const incident = incidents.find(inc => inc.id === incidentId);
+        if (incident) {
+            document.getElementById('incidentModalTitle').textContent = `Incident ${incident.id}`;
+            document.getElementById('incidentModalBody').innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Basic Information</h6>
+                        <p><strong>ID:</strong> ${incident.id}</p>
+                        <p><strong>Title:</strong> ${incident.title}</p>
+                        <p><strong>Severity:</strong> <span class="badge bg-${getSeverityColor(incident.severity)}">${incident.severity.toUpperCase()}</span></p>
+                        <p><strong>Status:</strong> <span class="badge bg-${getStatusColor(incident.status)}">${incident.status.replace('_', ' ').toUpperCase()}</span></p>
+                        <p><strong>Category:</strong> ${incident.category.replace('_', ' ').toUpperCase()}</p>
+                        <p><strong>Affected Host:</strong> ${incident.host}</p>
+                        <p><strong>Created:</strong> ${incident.created}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>MITRE ATT&CK Mapping</h6>
+                        <p><strong>Tactic:</strong> ${incident.mitre_tactic}</p>
+                        <p><strong>Technique:</strong> ${incident.mitre_technique}</p>
+                        <h6>Description</h6>
+                        <p>${incident.description}</p>
+                    </div>
+                </div>
+            `;
+            new bootstrap.Modal(document.getElementById('incidentModal')).show();
+        }
+    };
+    
+    window.editIncident = function(incidentId) {
+        alert(`Edit incident ${incidentId} - This would open an edit form`);
+    };
+});
+</script>
+{% endblock %}

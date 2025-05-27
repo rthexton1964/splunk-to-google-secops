@@ -1,0 +1,171 @@
+# Threat Hunter Configuration for Google SecOps Migration Platform
+
+# Rule Configuration
+rules:
+  powershell: true
+  lateral_movement: true
+  credential_access: true
+  data_exfiltration: true
+  privilege_escalation: true
+  persistence: true
+  defense_evasion: true
+  discovery: true
+  collection: true
+  command_control: true
+
+# Output Configuration
+output:
+  format: json
+  file: threat_alerts.json
+  incident_file: incidents.json
+
+# Detection Thresholds
+thresholds:
+  large_transfer: 104857600  # 100MB in bytes
+  failed_login_attempts: 5
+  suspicious_process_count: 10
+  network_connections_per_minute: 100
+
+# MITRE ATT&CK Configuration
+mitre:
+  tactics:
+    - "Initial Access"
+    - "Execution"
+    - "Persistence"
+    - "Privilege Escalation"
+    - "Defense Evasion"
+    - "Credential Access"
+    - "Discovery"
+    - "Lateral Movement"
+    - "Collection"
+    - "Command and Control"
+    - "Exfiltration"
+    - "Impact"
+
+# Logging Configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: threat_hunter.log
+
+# Google SecOps Field Mappings
+field_mappings:
+  timestamp: ["@timestamp", "timestamp", "event_time"]
+  host: ["host", "hostname", "computer_name", "source.hostname"]
+  process_name: ["process.name", "process_name", "image"]
+  command_line: ["process.command_line", "command_line", "cmdline"]
+  source_ip: ["source.ip", "source_ip", "src_ip"]
+  destination_ip: ["destination.ip", "destination_ip", "dest_ip", "dst_ip"]
+  destination_port: ["destination.port", "destination_port", "dest_port", "dst_port"]
+  user: ["user.name", "username", "user", "account"]
+  event_type: ["event.category", "event_type", "category"]
+
+# Hunt Profiles
+hunt_profiles:
+  quick_scan:
+    description: "Quick threat scan focusing on high-priority indicators"
+    rules:
+      - powershell
+      - credential_access
+      - lateral_movement
+    time_range: "1h"
+    
+  comprehensive_scan:
+    description: "Comprehensive threat hunting across all rule categories"
+    rules:
+      - powershell
+      - lateral_movement
+      - credential_access
+      - data_exfiltration
+      - privilege_escalation
+      - persistence
+      - defense_evasion
+      - discovery
+      - collection
+      - command_control
+    time_range: "24h"
+    
+  compliance_scan:
+    description: "Compliance-focused scan for regulatory requirements"
+    rules:
+      - credential_access
+      - data_exfiltration
+      - privilege_escalation
+    time_range: "7d"
+
+# Alert Severity Mapping
+severity_mapping:
+  critical:
+    score: 4
+    color: "#dc3545"
+    description: "Immediate action required"
+  high:
+    score: 3
+    color: "#fd7e14"
+    description: "High priority investigation needed"
+  medium:
+    score: 2
+    color: "#ffc107"
+    description: "Medium priority monitoring"
+  low:
+    score: 1
+    color: "#28a745"
+    description: "Low priority informational"
+
+# Incident Categories
+incident_categories:
+  malware:
+    description: "Malware detection and analysis"
+    priority: high
+  phishing:
+    description: "Phishing and social engineering attacks"
+    priority: high
+  lateral_movement:
+    description: "Unauthorized lateral movement within network"
+    priority: critical
+  data_exfiltration:
+    description: "Unauthorized data access or theft"
+    priority: critical
+  credential_access:
+    description: "Credential theft or unauthorized access"
+    priority: critical
+  privilege_escalation:
+    description: "Unauthorized privilege escalation"
+    priority: high
+  persistence:
+    description: "Persistence mechanisms and backdoors"
+    priority: high
+  defense_evasion:
+    description: "Security control evasion techniques"
+    priority: medium
+  execution:
+    description: "Suspicious code or script execution"
+    priority: medium
+  discovery:
+    description: "Reconnaissance and information gathering"
+    priority: low
+
+# Notification Settings
+notifications:
+  enabled: true
+  channels:
+    email:
+      enabled: true
+      recipients: ["security-team@company.com"]
+      severity_threshold: "high"
+    slack:
+      enabled: false
+      webhook_url: ""
+      channel: "#security-alerts"
+    syslog:
+      enabled: true
+      server: "siem.company.com"
+      port: 514
+
+# Performance Settings
+performance:
+  max_events_per_batch: 1000
+  batch_processing_timeout: 300  # 5 minutes
+  max_memory_usage: "2GB"
+  parallel_processing: true
+  max_workers: 4

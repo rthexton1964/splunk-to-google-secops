@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+
+{% block title %}Threat Hunting - MCP Agent{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1><i class="fas fa-crosshairs me-3"></i>MCP Threat Hunting Agent</h1>
+        <p class="lead">Deploy and manage the Managed Collection Platform for advanced threat hunting</p>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Agent Configuration -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Agent Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <form id="huntingForm">
+                        <div class="mb-3">
+                            <label for="huntType" class="form-label">Hunt Type</label>
+                            <select class="form-select" id="huntType">
+                                <option value="comprehensive">Comprehensive Hunt</option>
+                                <option value="targeted">Targeted Hunt</option>
+                                <option value="behavioral">Behavioral Analysis</option>
+                                <option value="ioc_sweep">IOC Sweep</option>
+                                <option value="anomaly_detection">Anomaly Detection</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="timeRange" class="form-label">Time Range</label>
+                            <select class="form-select" id="timeRange">
+                                <option value="1h">Last 1 Hour</option>
+                                <option value="24h" selected>Last 24 Hours</option>
+                                <option value="7d">Last 7 Days</option>
+                                <option value="30d">Last 30 Days</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="targetHosts" class="form-label">Target Hosts</label>
+                            <textarea class="form-control" id="targetHosts" rows="3" placeholder="Enter hostnames or IP addresses (one per line)&#10;Leave empty for all hosts"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="mitreTactics" class="form-label">MITRE ATT&CK Tactics</label>
+                            <div class="form-check-container">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="initial_access" id="initial_access">
+                                    <label class="form-check-label" for="initial_access">Initial Access</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="execution" id="execution">
+                                    <label class="form-check-label" for="execution">Execution</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="persistence" id="persistence">
+                                    <label class="form-check-label" for="persistence">Persistence</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="privilege_escalation" id="privilege_escalation">
+                                    <label class="form-check-label" for="privilege_escalation">Privilege Escalation</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="defense_evasion" id="defense_evasion">
+                                    <label class="form-check-label" for="defense_evasion">Defense Evasion</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="credential_access" id="credential_access">
+                                    <label class="form-check-label" for="credential_access">Credential Access</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="discovery" id="discovery">
+                                    <label class="form-check-label" for="discovery">Discovery</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="lateral_movement" id="lateral_movement">
+                                    <label class="form-check-label" for="lateral_movement">Lateral Movement</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="collection" id="collection">
+                                    <label class="form-check-label" for="collection">Collection</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="exfiltration" id="exfiltration">
+                                    <label class="form-check-label" for="exfiltration">Exfiltration</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="impact" id="impact">
+                                    <label class="form-check-label" for="impact">Impact</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-primary" id="startHunt" data-loading>
+                                <i class="fas fa-play me-2"></i>Start Hunt
+                            </button>
+                            <button type="button" class="btn btn-warning" id="pauseHunt" disabled>
+                                <i class="fas fa-pause me-2"></i>Pause Hunt
+                            </button>
+                            <button type="button" class="btn btn-danger" id="stopHunt" disabled>
+                                <i class="fas fa-stop me-2"></i>Stop Hunt
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Agent Status -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-heartbeat me-2"></i>Agent Status</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-value" id="agentStatus">IDLE</div>
+                                <div class="metric-label">Status</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-value" id="huntProgress">0%</div>
+                                <div class="metric-label">Progress</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3 text-center">
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-value" id="eventsProcessed">0</div>
+                                <div class="metric-label">Events Processed</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-value" id="threatsFound">0</div>
+                                <div class="metric-label">Threats Found</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hunt Results -->
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-search me-2"></i>Hunt Results</h5>
+                </div>
+                <div class="card-body">
+                    <div id="huntResults">
+                        <div class="text-center text-muted py-5">
+                            <i class="fas fa-search fa-3x mb-3"></i>
+                            <h5>No active hunt</h5>
+                            <p>Start a threat hunt to see results here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Real-time Logs -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-terminal me-2"></i>Real-time Logs</h5>
+                </div>
+                <div class="card-body">
+                    <div id="logContainer" style="height: 300px; overflow-y: auto; background: #1a1a1a; color: #00ff00; font-family: 'Courier New', monospace; padding: 1rem; border-radius: 8px;">
+                        <div class="log-entry">[INFO] MCP Agent initialized</div>
+                        <div class="log-entry">[INFO] Waiting for hunt configuration...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Threat Intelligence Feed -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Threat Intelligence Feed</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-danger">127</div>
+                                <div class="metric-label">Critical IOCs</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-warning">342</div>
+                                <div class="metric-label">High IOCs</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-info">1,247</div>
+                                <div class="metric-label">Medium IOCs</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-success">98.7%</div>
+                                <div class="metric-label">Feed Health</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6>Recent Threat Intelligence Updates</h6>
+                        <div class="list-group">
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">APT29 Campaign Indicators</h6>
+                                    <small>2 minutes ago</small>
+                                </div>
+                                <p class="mb-1">New IOCs detected for APT29 phishing campaign targeting government entities.</p>
+                                <small class="text-danger">Critical Severity</small>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">Ransomware Infrastructure</h6>
+                                    <small>15 minutes ago</small>
+                                </div>
+                                <p class="mb-1">Command and control servers for LockBit ransomware variant identified.</p>
+                                <small class="text-warning">High Severity</small>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">Malware Hash Database Update</h6>
+                                    <small>1 hour ago</small>
+                                </div>
+                                <p class="mb-1">Updated hash database with 2,847 new malware signatures.</p>
+                                <small class="text-info">Medium Severity</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let huntActive = false;
+    let huntInterval;
+    let logInterval;
+    
+    const startHuntBtn = document.getElementById('startHunt');
+    const pauseHuntBtn = document.getElementById('pauseHunt');
+    const stopHuntBtn = document.getElementById('stopHunt');
+    const agentStatus = document.getElementById('agentStatus');
+    const huntProgress = document.getElementById('huntProgress');
+    const eventsProcessed = document.getElementById('eventsProcessed');
+    const threatsFound = document.getElementById('threatsFound');
+    const huntResults = document.getElementById('huntResults');
+    const logContainer = document.getElementById('logContainer');
+    
+    // Start Hunt
+    startHuntBtn.addEventListener('click', function() {
+        huntActive = true;
+        startHuntBtn.disabled = true;
+        pauseHuntBtn.disabled = false;
+        stopHuntBtn.disabled = false;
+        
+        agentStatus.textContent = 'HUNTING';
+        agentStatus.className = 'metric-value text-success';
+        
+        addLog('[INFO] Starting threat hunt...');
+        addLog('[INFO] Initializing data sources...');
+        addLog('[INFO] Loading MITRE ATT&CK framework...');
+        
+        // Simulate hunt progress
+        let progress = 0;
+        let events = 0;
+        let threats = 0;
+        
+        huntInterval = setInterval(() => {
+            if (huntActive) {
+                progress += Math.random() * 5;
+                events += Math.floor(Math.random() * 50) + 10;
+                
+                if (Math.random() > 0.8) {
+                    threats += 1;
+                    addLog(`[ALERT] Potential threat detected: ${generateThreatName()}`);
+                }
+                
+                if (progress >= 100) {
+                    progress = 100;
+                    stopHunt();
+                    addLog('[INFO] Hunt completed successfully');
+                }
+                
+                huntProgress.textContent = Math.floor(progress) + '%';
+                eventsProcessed.textContent = events.toLocaleString();
+                threatsFound.textContent = threats;
+                
+                // Update results
+                updateHuntResults(threats);
+            }
+        }, 1000);
+        
+        // Add random log entries
+        logInterval = setInterval(() => {
+            if (huntActive) {
+                const logMessages = [
+                    '[INFO] Analyzing network traffic patterns...',
+                    '[INFO] Scanning for suspicious processes...',
+                    '[INFO] Checking file system modifications...',
+                    '[INFO] Correlating with threat intelligence...',
+                    '[INFO] Examining registry changes...',
+                    '[INFO] Monitoring authentication events...'
+                ];
+                addLog(logMessages[Math.floor(Math.random() * logMessages.length)]);
+            }
+        }, 2000);
+    });
+    
+    // Pause Hunt
+    pauseHuntBtn.addEventListener('click', function() {
+        huntActive = false;
+        startHuntBtn.disabled = false;
+        pauseHuntBtn.disabled = true;
+        
+        agentStatus.textContent = 'PAUSED';
+        agentStatus.className = 'metric-value text-warning';
+        
+        addLog('[WARN] Hunt paused by user');
+        
+        clearInterval(huntInterval);
+        clearInterval(logInterval);
+    });
+    
+    // Stop Hunt
+    stopHuntBtn.addEventListener('click', function() {
+        stopHunt();
+    });
+    
+    function stopHunt() {
+        huntActive = false;
+        startHuntBtn.disabled = false;
+        pauseHuntBtn.disabled = true;
+        stopHuntBtn.disabled = true;
+        
+        agentStatus.textContent = 'IDLE';
+        agentStatus.className = 'metric-value';
+        
+        addLog('[INFO] Hunt stopped');
+        
+        clearInterval(huntInterval);
+        clearInterval(logInterval);
+    }
+    
+    function addLog(message) {
+        const timestamp = new Date().toLocaleTimeString();
+        const logEntry = document.createElement('div');
+        logEntry.className = 'log-entry';
+        logEntry.textContent = `[${timestamp}] ${message}`;
+        logContainer.appendChild(logEntry);
+        logContainer.scrollTop = logContainer.scrollHeight;
+    }
+    
+    function generateThreatName() {
+        const threats = [
+            'Suspicious PowerShell execution',
+            'Lateral movement detected',
+            'Credential dumping attempt',
+            'Unusual network connection',
+            'File encryption activity',
+            'Registry persistence mechanism',
+            'Process injection detected',
+            'Suspicious DNS query',
+            'Privilege escalation attempt',
+            'Data exfiltration pattern'
+        ];
+        return threats[Math.floor(Math.random() * threats.length)];
+    }
+    
+    function updateHuntResults(threatCount) {
+        if (threatCount === 0) {
+            huntResults.innerHTML = `
+                <div class="text-center text-success py-3">
+                    <i class="fas fa-check-circle fa-2x mb-2"></i>
+                    <h6>No threats detected</h6>
+                    <p class="text-muted">Hunt is running clean</p>
+                </div>
+            `;
+        } else {
+            huntResults.innerHTML = `
+                <div class="alert alert-warning">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Threats Detected</h6>
+                    <p>Found ${threatCount} potential security threats. Review the incidents page for detailed analysis.</p>
+                    <a href="${window.location.origin}/incident_reports" class="btn btn-sm btn-primary">
+                        <i class="fas fa-external-link-alt me-1"></i>View Incidents
+                    </a>
+                </div>
+                <div class="mt-3">
+                    <h6>Recent Detections</h6>
+                    <div class="list-group">
+                        ${generateRecentDetections(Math.min(threatCount, 5))}
+                    </div>
+                </div>
+            `;
+        }
+    }
+    
+    function generateRecentDetections(count) {
+        let html = '';
+        for (let i = 0; i < count; i++) {
+            const severity = Math.random() > 0.7 ? 'danger' : (Math.random() > 0.5 ? 'warning' : 'info');
+            const severityText = severity === 'danger' ? 'Critical' : (severity === 'warning' ? 'High' : 'Medium');
+            html += `
+                <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">${generateThreatName()}</h6>
+                        <small class="text-${severity}">${severityText}</small>
+                    </div>
+                    <p class="mb-1">Host: WORKSTATION-${Math.floor(Math.random() * 999).toString().padStart(3, '0')}</p>
+                    <small class="text-muted">${Math.floor(Math.random() * 30) + 1} minutes ago</small>
+                </div>
+            `;
+        }
+        return html;
+    }
+});
+</script>
+{% endblock %}

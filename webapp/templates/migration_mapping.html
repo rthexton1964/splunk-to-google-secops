@@ -1,0 +1,491 @@
+{% extends "base.html" %}
+
+{% block title %}Migration Map - Rex-AI-Palooza Splunk to Google SecOps{% endblock %}
+
+{% block content %}
+<!-- Migration Map Header -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card" style="background: linear-gradient(135deg, var(--accenture-purple) 0%, var(--accenture-blue) 100%);">
+            <div class="card-body text-white p-5">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="display-4 fw-bold mb-3">
+                            <i class="fas fa-route me-3"></i>
+                            <span style="color: var(--accenture-orange);">Migration Map</span>
+                        </h1>
+                        <h2 class="h3 mb-4">Splunk to Google <span style="color: var(--accenture-orange);">SecOps 2025</span> Platform Mapping</h2>
+                        <p class="lead mb-4">
+                            Comprehensive visualization of how your legacy Splunk components map to Google's 
+                            revolutionary <strong>SecOps 2025 platform</strong>, powered by Chronicle AI, Mandiant Intelligence, 
+                            and Google's next-generation cloud security fabric for unparalleled threat detection and response.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <span class="badge bg-light text-dark px-3 py-2">
+                                <i class="fas fa-brain me-2"></i>Chronicle AI Engine
+                            </span>
+                            <span class="badge bg-light text-dark px-3 py-2">
+                                <i class="fas fa-shield-virus me-2"></i>Mandiant Intelligence
+                            </span>
+                            <span class="badge bg-light text-dark px-3 py-2">
+                                <i class="fas fa-cloud me-2"></i>Google Cloud Security
+                            </span>
+                            <span class="badge bg-light text-dark px-3 py-2">
+                                <i class="fas fa-robot me-2"></i>Duet AI Integration
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="position-relative">
+                            <i class="fas fa-sitemap" style="font-size: 8rem; opacity: 0.3;"></i>
+                            <div class="position-absolute top-50 start-50 translate-middle">
+                                <i class="fas fa-arrow-right fa-spin" style="font-size: 3rem; color: var(--accenture-orange);"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Map -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-route me-2"></i>Comprehensive Migration Mapping</h4>
+                <p class="text-white mb-0 opacity-75">Detailed component-to-component mapping from Splunk to Google SecOps 2025 platform</p>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Splunk Components -->
+                    <div class="col-md-5">
+                        <h5 class="text-primary mb-3"><i class="fas fa-search me-2"></i>Splunk Legacy Components</h5>
+                        <div class="migration-source">
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">Security Operations</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-shield-alt text-warning me-2"></i>Splunk Enterprise Security (ES)</li>
+                                    <li><i class="fas fa-search text-info me-2"></i>Search Processing Language (SPL)</li>
+                                    <li><i class="fas fa-chart-bar text-success me-2"></i>Security Dashboards</li>
+                                    <li><i class="fas fa-bell text-danger me-2"></i>Correlation Searches</li>
+                                    <li><i class="fas fa-list text-secondary me-2"></i>Notable Events</li>
+                                    <li><i class="fas fa-tags text-primary me-2"></i>Asset & Identity Framework</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">Data Management</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-database text-primary me-2"></i>Indexes & Data Models</li>
+                                    <li><i class="fas fa-code text-secondary me-2"></i>Custom Parsers & Extractors</li>
+                                    <li><i class="fas fa-filter text-info me-2"></i>Field Extractions</li>
+                                    <li><i class="fas fa-clock text-warning me-2"></i>Data Retention Policies</li>
+                                    <li><i class="fas fa-compress text-success me-2"></i>Data Acceleration</li>
+                                    <li><i class="fas fa-layer-group text-danger me-2"></i>Summary Indexing</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">Detection & Response</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-exclamation-triangle text-danger me-2"></i>Notable Events</li>
+                                    <li><i class="fas fa-sitemap text-info me-2"></i>Playbooks & Workflows</li>
+                                    <li><i class="fas fa-ambulance text-warning me-2"></i>Incident Response</li>
+                                    <li><i class="fas fa-brain text-primary me-2"></i>Threat Intelligence</li>
+                                    <li><i class="fas fa-shield-alt text-success me-2"></i>Response Automation</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">Compliance & Reporting</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-file-alt text-primary me-2"></i>Compliance Reports</li>
+                                    <li><i class="fas fa-chart-line text-success me-2"></i>Executive Dashboards</li>
+                                    <li><i class="fas fa-user-shield text-warning me-2"></i>Access Controls</li>
+                                    <li><i class="fas fa-link text-info me-2"></i>Third-party Integrations</li>
+                                    <li><i class="fas fa-calendar text-danger me-2"></i>Scheduled Reports</li>
+                                    <li><i class="fas fa-envelope text-secondary me-2"></i>Alert Actions</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">SOAR & Automation</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-cogs text-primary me-2"></i>Phantom/SOAR Playbooks</li>
+                                    <li><i class="fas fa-code text-secondary me-2"></i>Custom Python Scripts</li>
+                                    <li><i class="fas fa-link text-info me-2"></i>API Integrations</li>
+                                    <li><i class="fas fa-workflow text-warning me-2"></i>Automated Workflows</li>
+                                    <li><i class="fas fa-bell text-danger me-2"></i>Alert Orchestration</li>
+                                    <li><i class="fas fa-shield-alt text-success me-2"></i>Response Automation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Migration Arrow -->
+                    <div class="col-md-2 text-center d-flex align-items-center justify-content-center">
+                        <div class="migration-arrow">
+                            <i class="fas fa-arrow-right fa-3x" style="color: var(--accenture-purple);"></i>
+                            <div class="mt-2">
+                                <span class="badge" style="background: var(--accenture-purple);">Migration</span>
+                            </div>
+                            <div class="mt-3">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                         style="width: 92%; background: var(--accenture-orange);"></div>
+                                </div>
+                                <small class="text-muted">92% Compatible</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Google SecOps Components -->
+                    <div class="col-md-5">
+                        <h5 class="mb-3" style="color: var(--accenture-green);">
+                            <i class="fab fa-google me-2"></i>Google SecOps 2025 Platform
+                        </h5>
+                        <div class="alert alert-success mb-3">
+                            <small><strong>AI-Powered Intelligence:</strong> Revolutionary cloud-native SIEM with Chronicle AI, Mandiant Intelligence, and Duet AI delivering autonomous threat detection</small>
+                        </div>
+                        <div class="migration-target">
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">Chronicle SIEM - AI-Powered Core</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-brain text-danger me-2"></i>Chronicle AI - Autonomous Threat Detection</li>
+                                    <li><i class="fas fa-robot text-info me-2"></i>Duet AI for Security Operations</li>
+                                    <li><i class="fas fa-lightning-bolt text-warning me-2"></i>Real-time UDM Processing</li>
+                                    <li><i class="fas fa-crosshairs text-success me-2"></i>YARA-L Detection Rules</li>
+                                    <li><i class="fas fa-chart-bar text-primary me-2"></i>Enterprise Insights Dashboards</li>
+                                    <li><i class="fas fa-cog text-secondary me-2"></i>Automated Response Orchestration</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">Chronicle Data Lake & Analytics</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-database text-primary me-2"></i>Petabyte-Scale Data Lake</li>
+                                    <li><i class="fas fa-search text-secondary me-2"></i>BigQuery SQL & Chronicle Search</li>
+                                    <li><i class="fas fa-brain text-info me-2"></i>AI-Enhanced Parsing & Normalization</li>
+                                    <li><i class="fas fa-infinity text-warning me-2"></i>Unlimited Retention (1+ Year)</li>
+                                    <li><i class="fas fa-tachometer-alt text-success me-2"></i>Sub-second Search Performance</li>
+                                    <li><i class="fas fa-stream text-danger me-2"></i>Real-time Streaming Analytics</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">Mandiant Threat Intelligence</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-shield-virus text-danger me-2"></i>Global Threat Intelligence Feed</li>
+                                    <li><i class="fas fa-microscope text-success me-2"></i>Advanced Persistent Threat (APT) Analysis</li>
+                                    <li><i class="fas fa-fingerprint text-info me-2"></i>IOC & Threat Actor Attribution</li>
+                                    <li><i class="fas fa-brain text-warning me-2"></i>AI-Powered Threat Hunting</li>
+                                    <li><i class="fas fa-globe text-primary me-2"></i>Real-time Threat Landscape Updates</li>
+                                    <li><i class="fas fa-chart-network text-secondary me-2"></i>Attack Campaign Tracking</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="component-group mb-4">
+                                <h6 class="fw-bold text-dark">Google Security Operations SOAR</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-magic text-primary me-2"></i>AI-Enhanced Playbook Generation</li>
+                                    <li><i class="fas fa-robot text-secondary me-2"></i>Automated Incident Response</li>
+                                    <li><i class="fas fa-workflow text-info me-2"></i>Cloud-Native Workflow Engine</li>
+                                    <li><i class="fas fa-lightning-bolt text-warning me-2"></i>Real-time Response Orchestration</li>
+                                    <li><i class="fas fa-puzzle-piece text-danger me-2"></i>Native Google Cloud Integration</li>
+                                    <li><i class="fas fa-brain text-success me-2"></i>Self-Learning Response Actions</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Features Box -->
+                        <div class="migration-target mt-3">
+                            <div class="component-group mb-4" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-left: 4px solid #4285F4; padding: 15px; border-radius: 8px;">
+                                <h6 class="fw-bold text-dark">🚀 Google SecOps 2025 Enhancements</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-robot text-primary me-2"></i><strong>Duet AI Integration:</strong> Natural language security queries</li>
+                                    <li><i class="fas fa-brain text-success me-2"></i><strong>Chronicle AI:</strong> Autonomous threat detection & response</li>
+                                    <li><i class="fas fa-globe text-info me-2"></i><strong>Multi-Cloud Support:</strong> AWS, Azure, GCP unified visibility</li>
+                                    <li><i class="fas fa-chart-line text-warning me-2"></i><strong>Predictive Analytics:</strong> AI-powered threat forecasting</li>
+                                    <li><i class="fas fa-shield-virus text-danger me-2"></i><strong>Zero Trust Integration:</strong> BeyondCorp Enterprise</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Statistics -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Migration Compatibility Analysis</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="text-center">
+                            <div class="metric-circle mx-auto mb-3" style="width: 100px; height: 100px; border: 8px solid #4285F4; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span class="h3 mb-0 text-primary">92%</span>
+                            </div>
+                            <h6 class="fw-bold">Data Source Compatibility</h6>
+                            <p class="text-muted small">Chronicle supports 500+ data sources</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="text-center">
+                            <div class="metric-circle mx-auto mb-3" style="width: 100px; height: 100px; border: 8px solid #34A853; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span class="h3 mb-0 text-success">85%</span>
+                            </div>
+                            <h6 class="fw-bold">Detection Rules</h6>
+                            <p class="text-muted small">SPL to YARA-L conversion rate</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="text-center">
+                            <div class="metric-circle mx-auto mb-3" style="width: 100px; height: 100px; border: 8px solid #FBBC04; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span class="h3 mb-0 text-warning">78%</span>
+                            </div>
+                            <h6 class="fw-bold">SOAR Playbooks</h6>
+                            <p class="text-muted small">Automated playbook migration</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="text-center">
+                            <div class="metric-circle mx-auto mb-3" style="width: 100px; height: 100px; border: 8px solid #EA4335; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <span class="h3 mb-0 text-danger">95%</span>
+                            </div>
+                            <h6 class="fw-bold">Compliance Coverage</h6>
+                            <p class="text-muted small">Regulatory framework support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Timeline -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Recommended Migration Timeline</h4>
+                <p class="text-white mb-0 opacity-75">Leveraging <strong style="color: var(--accenture-orange);">Rex-AI-Palooza</strong> AI Migration Utilities</p>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-robot me-2"></i>
+                    <strong>AI-Accelerated Migration:</strong> Our Rex-AI-Palooza platform reduces traditional migration timelines by 50% through intelligent automation and AI-powered conversion utilities.
+                </div>
+                <div class="timeline">
+                    <div class="row">
+                        <div class="col-md-2 mb-4">
+                            <div class="timeline-item text-center">
+                                <div class="timeline-marker bg-primary text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="fw-bold">1</span>
+                                </div>
+                                <h6 class="fw-bold">AI Discovery</h6>
+                                <p class="small text-muted">Automated environment analysis & AI assessment</p>
+                                <span class="badge bg-primary">Week 1</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2 mb-4">
+                            <div class="timeline-item text-center">
+                                <div class="timeline-marker bg-info text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="fw-bold">2</span>
+                                </div>
+                                <h6 class="fw-bold">AI Planning</h6>
+                                <p class="small text-muted">Intelligent migration strategy & automated roadmap</p>
+                                <span class="badge bg-info">Week 2</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2 mb-4">
+                            <div class="timeline-item text-center">
+                                <div class="timeline-marker bg-warning text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="fw-bold">3</span>
+                                </div>
+                                <h6 class="fw-bold">AI Setup</h6>
+                                <p class="small text-muted">Automated Chronicle configuration & provisioning</p>
+                                <span class="badge bg-warning">Week 3</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2 mb-4">
+                            <div class="timeline-item text-center">
+                                <div class="timeline-marker bg-success text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="fw-bold">4</span>
+                                </div>
+                                <h6 class="fw-bold">AI Migration</h6>
+                                <p class="small text-muted">Intelligent data & rule conversion</p>
+                                <span class="badge bg-success">Week 4-5</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2 mb-4">
+                            <div class="timeline-item text-center">
+                                <div class="timeline-marker bg-secondary text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="fw-bold">5</span>
+                                </div>
+                                <h6 class="fw-bold">AI Testing</h6>
+                                <p class="small text-muted">Automated validation & AI optimization</p>
+                                <span class="badge bg-secondary">Week 6</span>
+                            </div>
+                        </div>
+                        <div class="col-md-2 mb-4">
+                            <div class="timeline-item text-center">
+                                <div class="timeline-marker bg-danger text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                    <span class="fw-bold">6</span>
+                                </div>
+                                <h6 class="fw-bold">Go-Live</h6>
+                                <p class="small text-muted">AI-monitored production deployment</p>
+                                <span class="badge bg-danger">Week 7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Acceleration Benefits -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="alert alert-success">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-rocket me-2"></i>Rex-AI-Palooza Acceleration Benefits
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-clock text-success" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">50% Faster</h6>
+                                        <small>Traditional 13-week timeline reduced to 7 weeks</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-brain text-info" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">AI-Powered</h6>
+                                        <small>Intelligent automation reduces manual effort by 80%</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-check-circle text-warning" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">99% Accuracy</h6>
+                                        <small>AI validation ensures migration precision</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center">
+                                        <i class="fas fa-shield-alt text-danger" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">Zero Downtime</h6>
+                                        <small>Seamless transition with continuous monitoring</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mt-5">
+    <div class="col-12 text-center">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="mb-4">Ready to Begin Your Migration?</h5>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{{ url_for('discovery') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search me-2"></i>Start Discovery
+                    </a>
+                    <a href="{{ url_for('conversion') }}" class="btn btn-success btn-lg">
+                        <i class="fas fa-exchange-alt me-2"></i>Begin Migration
+                    </a>
+                    <a href="{{ url_for('google_secops') }}" class="btn btn-warning btn-lg">
+                        <i class="fab fa-google me-2"></i>Configure SecOps
+                    </a>
+                    <button class="btn btn-info btn-lg" onclick="downloadMigrationGuide()">
+                        <i class="fas fa-download me-2"></i>Download Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function downloadMigrationGuide() {
+    // Mock download functionality
+    const data = {
+        title: "Google SecOps Migration Guide",
+        version: "2025.1",
+        components: {
+            chronicle_ai: "Autonomous threat detection and response",
+            mandiant_intelligence: "Global threat intelligence integration",
+            duet_ai: "Natural language security operations",
+            cloud_security_fabric: "Unified Google Cloud security"
+        },
+        compatibility: {
+            data_sources: "92%",
+            detection_rules: "85%",
+            soar_playbooks: "78%",
+            compliance: "95%"
+        },
+        timeline: "12-13 weeks",
+        timestamp: new Date().toISOString()
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'google_secops_migration_guide.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+</script>
+
+<style>
+.component-group {
+    border-left: 3px solid var(--accenture-blue);
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+
+.migration-source .component-group {
+    border-left-color: var(--accenture-purple);
+}
+
+.migration-target .component-group {
+    border-left-color: var(--accenture-green);
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, var(--accenture-blue), var(--accenture-purple));
+    z-index: -1;
+}
+
+@media (max-width: 768px) {
+    .timeline-item:not(:last-child)::after {
+        display: none;
+    }
+}
+</style>
+{% endblock %}

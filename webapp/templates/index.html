@@ -1,0 +1,458 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Splunk to Google SecOps Migration{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <h1 class="display-4 fw-bold mb-4">
+        <i class="fas fa-rocket me-3"></i>
+        Splunk to Google SecOps Migration Platform
+    </h1>
+    <p class="lead mb-4">
+        AI-powered migration platform with comprehensive discovery, compliance mapping, and automated conversion tools.
+        Seamlessly transition from Splunk to Google Security Operations with confidence and precision.
+    </p>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="{{ url_for('discovery') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search me-2"></i>Start Discovery
+                </a>
+                <a href="{{ url_for('conversion') }}" class="btn btn-success btn-lg">
+                    <i class="fas fa-cogs me-2"></i>Begin Migration
+                </a>
+                <a href="{{ url_for('google_secops') }}" class="btn btn-warning btn-lg">
+                    <i class="fab fa-google me-2"></i>Configure SecOps
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Key Metrics -->
+<div class="row mb-5">
+    <div class="col-md-3 mb-4">
+        <div class="card metric-card">
+            <div class="metric-value" id="environments-analyzed">0</div>
+            <div class="metric-label">Environments Analyzed</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card metric-card">
+            <div class="metric-value" id="rules-converted">0</div>
+            <div class="metric-label">Rules Converted</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card metric-card">
+            <div class="metric-value" id="compliance-score">0%</div>
+            <div class="metric-label">Compliance Score</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card metric-card">
+            <div class="metric-value" id="migration-progress">0%</div>
+            <div class="metric-label">Migration Progress</div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Map Overview -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card" style="background: linear-gradient(135deg, var(--accenture-purple) 0%, var(--accenture-blue) 100%);">
+            <div class="card-body text-white p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h4 class="mb-3">
+                            <i class="fas fa-route me-2"></i>
+                            <span style="color: var(--accenture-orange);">Migration Map</span>
+                        </h4>
+                        <p class="mb-3">
+                            Visualize how your Splunk components map to Google SecOps 2025 platform with 
+                            <strong>Rex-AI-Palooza</strong> AI-powered migration utilities.
+                        </p>
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <div class="metric-circle me-2" style="width: 40px; height: 40px; border: 3px solid #4285F4; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <span class="small fw-bold text-white">92%</span>
+                                    </div>
+                                    <small>Data Sources</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <div class="metric-circle me-2" style="width: 40px; height: 40px; border: 3px solid #34A853; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <span class="small fw-bold text-white">85%</span>
+                                    </div>
+                                    <small>Detection Rules</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <div class="metric-circle me-2" style="width: 40px; height: 40px; border: 3px solid #FBBC04; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <span class="small fw-bold text-white">78%</span>
+                                    </div>
+                                    <small>SOAR Playbooks</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <div class="d-flex align-items-center">
+                                    <div class="metric-circle me-2" style="width: 40px; height: 40px; border: 3px solid #EA4335; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <span class="small fw-bold text-white">95%</span>
+                                    </div>
+                                    <small>Compliance</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a href="{{ url_for('migration_mapping') }}" class="btn btn-light btn-lg">
+                                <i class="fas fa-route me-2"></i>View Migration Map
+                            </a>
+                        </div>
+                        <div class="mt-3">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <span class="badge bg-light text-dark px-3 py-2 me-2">
+                                    <i class="fas fa-clock me-1"></i>7 Weeks Timeline
+                                </span>
+                                <span class="badge bg-warning text-dark px-3 py-2">
+                                    <i class="fas fa-robot me-1"></i>AI-Powered
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Platform Capabilities -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-star me-2"></i>Platform Capabilities
+        </h2>
+    </div>
+    
+    <!-- Capability Parity & Outcome Assurance -->
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <i class="fas fa-balance-scale feature-icon"></i>
+                </div>
+                <h4 class="card-title text-center">Capability Parity & Outcome Assurance</h4>
+                <p class="card-text">
+                    Agentic AI-powered discovery tool that comprehensively maps all aspects of current SOC operations:
+                </p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Security Operations Frameworks</li>
+                    <li><i class="fas fa-check text-success me-2"></i>MITRE ATT&CK Mappings</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Regulatory Compliance Requirements</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Detection Rules and Logic</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Custom Parsers and Integrations</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Playbooks and Response Procedures</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Data Retention and Compliance Policies</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Reporting and Dashboard Requirements</li>
+                    <li><i class="fas fa-check text-success me-2"></i>User Access Controls and Permissions</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Third-party Tool Integrations</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Google SecOps Integration -->
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <i class="fab fa-google feature-icon"></i>
+                </div>
+                <h4 class="card-title text-center">Google SecOps Integration</h4>
+                <p class="card-text">
+                    Advanced capabilities with Chronicle AI and Mandiant Intelligence:
+                </p>
+                
+                <h6 class="text-primary mt-3"><i class="fas fa-brain me-2"></i>Chronicle AI</h6>
+                <ul class="list-unstyled small">
+                    <li><i class="fas fa-check text-success me-2"></i>Automated detection rule authoring</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Autonomous log parsing and normalization</li>
+                    <li><i class="fas fa-check text-success me-2"></i>85% false positive reduction</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Automated correlation across data sources</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Natural language incident summaries</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Automated YARA rule generation</li>
+                </ul>
+                
+                <h6 class="text-warning mt-3"><i class="fas fa-shield-alt me-2"></i>Mandiant Intelligence</h6>
+                <ul class="list-unstyled small">
+                    <li><i class="fas fa-check text-success me-2"></i>Real-time threat actor tracking</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Automated IoC validation</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Automated malware analysis</li>
+                    <li><i class="fas fa-check text-success me-2"></i>MITRE ATT&CK framework mapping</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Industry-specific threat landscape analysis</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Latest Google SecOps 2025 Features -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title text-center mb-4">
+                    <i class="fas fa-rocket me-2"></i>Latest Google SecOps 2025 Features
+                </h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary"><i class="fas fa-balance-scale me-2"></i>Environment Load Balancing (May 2025)</h6>
+                        <p class="small text-muted">Improved stability and fair resource sharing in multi-tenant environments with lottery algorithm for resource allocation.</p>
+                        
+                        <h6 class="text-success"><i class="fas fa-user-cog me-2"></i>Self-Service Deprovisioning (May 2025)</h6>
+                        <p class="small text-muted">Direct tenant and data deprovisioning capabilities for enhanced control.</p>
+                        
+                        <h6 class="text-warning"><i class="fas fa-magic me-2"></i>Gemini-powered Playbook Creation (GA May 2025)</h6>
+                        <p class="small text-muted">AI-powered playbook creation and automation for enhanced SOAR capabilities.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-info"><i class="fas fa-cogs me-2"></i>Premium Parser Support</h6>
+                        <p class="small text-muted">Enhanced parsers for Zscaler, Cisco, Microsoft, and 20+ new data sources.</p>
+                        
+                        <h6 class="text-danger"><i class="fas fa-server me-2"></i>High Availability Remote Agents</h6>
+                        <p class="small text-muted">Advanced forwarder technologies with OTEL integration and failover capabilities.</p>
+                        
+                        <h6 class="text-primary"><i class="fas fa-rocket me-2"></i>Simplified Onboarding (May 2025)</h6>
+                        <p class="small text-muted">Streamlined provisioning process reducing onboarding time significantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Migration Process Overview -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-route me-2"></i>Migration Process
+        </h2>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h5 class="card-title">1. Discovery</h5>
+                <p class="card-text">Analyze Splunk environment, map frameworks, assess compliance requirements.</p>
+                <a href="{{ url_for('discovery') }}" class="btn btn-outline-primary">Start Discovery</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-map"></i>
+                </div>
+                <h5 class="card-title">2. Planning</h5>
+                <p class="card-text">Generate migration roadmap, map capabilities, design new architecture.</p>
+                <a href="#" class="btn btn-outline-success">View Plans</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h5 class="card-title">3. Migration</h5>
+                <p class="card-text">Convert rules, migrate playbooks, set up forwarders, transfer data.</p>
+                <a href="{{ url_for('conversion') }}" class="btn btn-outline-warning">Begin Migration</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h5 class="card-title">4. Validation</h5>
+                <p class="card-text">Test components, validate compliance, performance testing, UAT.</p>
+                <a href="#" class="btn btn-outline-danger">Validate</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title mb-4">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h4>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-primary w-100" data-loading onclick="startEnvironmentAnalysis()">
+                            <i class="fas fa-search me-2"></i>Analyze Splunk Environment
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-success w-100" data-loading onclick="convertDetectionRules()">
+                            <i class="fas fa-exchange-alt me-2"></i>Convert Detection Rules
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-warning w-100" data-loading onclick="setupChronicleForwarder()">
+                            <i class="fas fa-server me-2"></i>Setup Chronicle Forwarder
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('migration_mapping') }}" class="btn btn-info w-100">
+                            <i class="fas fa-route me-2"></i>View Migration Map
+                        </a>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('google_secops') }}" class="btn btn-secondary w-100">
+                            <i class="fab fa-google me-2"></i>Configure SecOps
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Results Area -->
+                <div id="results-area" class="mt-4" style="display: none;">
+                    <div class="alert alert-info">
+                        <h5><i class="fas fa-info-circle me-2"></i>Analysis Results</h5>
+                        <div id="results-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Animate metrics on page load
+document.addEventListener('DOMContentLoaded', function() {
+    animateMetric('environments-analyzed', 47);
+    animateMetric('rules-converted', 1234);
+    animateMetric('compliance-score', 87, '%');
+    animateMetric('migration-progress', 65, '%');
+});
+
+function animateMetric(elementId, targetValue, suffix = '') {
+    const element = document.getElementById(elementId);
+    let currentValue = 0;
+    const increment = targetValue / 50;
+    const timer = setInterval(() => {
+        currentValue += increment;
+        if (currentValue >= targetValue) {
+            currentValue = targetValue;
+            clearInterval(timer);
+        }
+        element.textContent = Math.floor(currentValue) + suffix;
+    }, 50);
+}
+
+async function startEnvironmentAnalysis() {
+    try {
+        const response = await fetch('/api/discovery/analyze', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                splunk_url: 'https://splunk.example.com:8089',
+                username: 'admin'
+            })
+        });
+        
+        const data = await response.json();
+        displayResults('Environment Analysis Complete', data);
+    } catch (error) {
+        console.error('Error:', error);
+        displayResults('Analysis Error', { error: error.message });
+    }
+}
+
+async function convertDetectionRules() {
+    try {
+        const response = await fetch('/api/migration/convert-rules', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                rules: [
+                    { name: 'Suspicious Login Activity', search: 'index=security sourcetype=auth | stats count by user', description: 'Detects suspicious login patterns' },
+                    { name: 'Malware Detection', search: 'index=endpoint sourcetype=antivirus | search action=blocked', description: 'Detects blocked malware' }
+                ]
+            })
+        });
+        
+        const data = await response.json();
+        displayResults('Rule Conversion Complete', data);
+    } catch (error) {
+        console.error('Error:', error);
+        displayResults('Conversion Error', { error: error.message });
+    }
+}
+
+async function setupChronicleForwarder() {
+    try {
+        const response = await fetch('/api/google-secops/setup-forwarder', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                environment: 'production',
+                region: 'us-central1'
+            })
+        });
+        
+        const data = await response.json();
+        displayResults('Chronicle Forwarder Setup', data);
+    } catch (error) {
+        console.error('Error:', error);
+        displayResults('Setup Error', { error: error.message });
+    }
+}
+
+function displayResults(title, data) {
+    const resultsArea = document.getElementById('results-area');
+    const resultsContent = document.getElementById('results-content');
+    
+    let html = `<h6>${title}</h6>`;
+    
+    if (data.error) {
+        html += `<div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i>${data.error}</div>`;
+    } else {
+        html += '<pre class="bg-dark text-light p-3 rounded">' + JSON.stringify(data, null, 2) + '</pre>';
+    }
+    
+    resultsContent.innerHTML = html;
+    resultsArea.style.display = 'block';
+    resultsArea.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+{% endblock %}

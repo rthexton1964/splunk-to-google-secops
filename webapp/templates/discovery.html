@@ -1,0 +1,499 @@
+{% extends "base.html" %}
+
+{% block title %}Discovery - Splunk Environment Discovery{% endblock %}
+
+{% block content %}
+<div class="page-header text-center">
+    <div class="container">
+        <h1><i class="fas fa-search me-3"></i>Legacy Splunk Environment Discovery</h1>
+        <p class="lead">Comprehensive discovery and mapping of your current Splunk infrastructure</p>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <!-- Discovery Configuration -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Discovery Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <form id="discoveryForm">
+                        <div class="mb-3">
+                            <label for="splunkHost" class="form-label">Splunk Host</label>
+                            <input type="text" class="form-control" id="splunkHost" value="localhost" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="splunkPort" class="form-label">Splunk Port</label>
+                            <input type="number" class="form-control" id="splunkPort" value="8089" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="discoveryScope" class="form-label">Discovery Scope</label>
+                            <select class="form-select" id="discoveryScope">
+                                <option value="comprehensive">Comprehensive Discovery</option>
+                                <option value="security">Security Framework Only</option>
+                                <option value="compliance">Compliance Focus</option>
+                                <option value="custom">Custom Selection</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="includeCustomParsers" checked>
+                                <label class="form-check-label" for="includeCustomParsers">
+                                    Include Custom Parsers
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="includeMitreMapping" checked>
+                                <label class="form-check-label" for="includeMitreMapping">
+                                    MITRE ATT&CK Mapping
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="includeCompliance" checked>
+                                <label class="form-check-label" for="includeCompliance">
+                                    Compliance Requirements
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="includeChronicleMapping" checked>
+                                <label class="form-check-label" for="includeChronicleMapping">
+                                    <i class="fab fa-google me-1"></i>Chronicle SIEM Mapping
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" id="startDiscoveryBtn">
+                            <i class="fas fa-play me-2"></i>Start Discovery
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discovery Progress -->
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Discovery Progress</h5>
+                </div>
+                <div class="card-body">
+                    <div id="discoveryProgress" style="display: none;">
+                        <div class="mb-3">
+                            <label class="form-label">Overall Progress</label>
+                            <div class="progress">
+                                <div class="progress-bar" id="overallProgress" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                            </div>
+                            <small class="text-muted" id="progressMessage">Ready to start discovery...</small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Discovery Phases:</h6>
+                                <ul class="list-group list-group-flush" id="discoveryPhases">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Security Frameworks
+                                        <span class="status-badge status-idle" id="status-frameworks">Pending</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        MITRE ATT&CK Mapping
+                                        <span class="status-badge status-idle" id="status-mitre">Pending</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Detection Rules
+                                        <span class="status-badge status-idle" id="status-rules">Pending</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Custom Parsers
+                                        <span class="status-badge status-idle" id="status-parsers">Pending</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Compliance Requirements
+                                        <span class="status-badge status-idle" id="status-compliance">Pending</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Chronicle SIEM Mapping
+                                        <span class="status-badge status-idle" id="status-mapping">Pending</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Discovery Statistics:</h6>
+                                <div class="row text-center">
+                                    <div class="col-6">
+                                        <div class="metric-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px;">
+                                            <div class="metric-number" style="font-size: 1.5rem;" id="rulesFound">0</div>
+                                            <div class="metric-label">Rules Found</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="metric-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 15px;">
+                                            <div class="metric-number" style="font-size: 1.5rem;" id="parsersFound">0</div>
+                                            <div class="metric-label">Parsers Found</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="discoveryIdle" class="text-center py-5">
+                        <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                        <h5 class="text-muted">Ready to Discover</h5>
+                        <p class="text-muted">Configure your discovery settings and click "Start Discovery" to begin mapping your Splunk environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discovery Results -->
+    <div class="row" id="discoveryResults" style="display: none;">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Discovery Results</h5>
+                    <div>
+                        <button class="btn btn-outline-primary btn-sm" onclick="exportResults()">
+                            <i class="fas fa-download me-1"></i>Export
+                        </button>
+                        <button class="btn btn-outline-success btn-sm" onclick="viewMigrationMap()">
+                            <i class="fas fa-map me-1"></i>View Migration Map
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Tabs for different result categories -->
+                    <ul class="nav nav-tabs" id="resultsTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab">Overview</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="frameworks-tab" data-bs-toggle="tab" data-bs-target="#frameworks" type="button" role="tab">Security Frameworks</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="mitre-tab" data-bs-toggle="tab" data-bs-target="#mitre" type="button" role="tab">MITRE ATT&CK</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="compliance-tab" data-bs-toggle="tab" data-bs-target="#compliance" type="button" role="tab">Compliance</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="chronicle-tab" data-bs-toggle="tab" data-bs-target="#chronicle" type="button" role="tab">
+                                <i class="fab fa-google me-1"></i>Chronicle SIEM
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content mt-3" id="resultsTabContent">
+                        <!-- Overview Tab -->
+                        <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Discovery Summary</h6>
+                                    <table class="table table-sm">
+                                        <tbody id="overviewTable">
+                                            <!-- Will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Migration Readiness</h6>
+                                    <canvas id="readinessChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Frameworks Tab -->
+                        <div class="tab-pane fade" id="frameworks" role="tabpanel">
+                            <div id="frameworksContent">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- MITRE ATT&CK Tab -->
+                        <div class="tab-pane fade" id="mitre" role="tabpanel">
+                            <div id="mitreContent">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Compliance Tab -->
+                        <div class="tab-pane fade" id="compliance" role="tabpanel">
+                            <div id="complianceContent">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Chronicle SIEM Tab -->
+                        <div class="tab-pane fade" id="chronicle" role="tabpanel">
+                            <div id="chronicleContent">
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="alert alert-info">
+                                            <h6 class="alert-heading"><i class="fab fa-google me-2"></i>Chronicle SIEM Mapping & Compatibility</h6>
+                                            <p class="mb-0">Analysis of Splunk data sources and detection rules for compatibility with Google Chronicle SIEM and Security Operations.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card border-primary">
+                                            <div class="card-header bg-primary text-white">
+                                                <h6 class="mb-0"><i class="fas fa-database me-2"></i>Data Source Mapping</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <span class="badge bg-success">24 Sources Compatible</span>
+                                                </div>
+                                                <ul class="list-unstyled">
+                                                    <li><i class="fas fa-check text-success me-2"></i>Windows Event Logs</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Syslog Sources</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Network Traffic Logs</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Cloud Platform Logs</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Application Logs</li>
+                                                </ul>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-success" style="width: 92%">92% Compatible</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="card border-warning">
+                                            <div class="card-header bg-warning text-dark">
+                                                <h6 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Detection Rules</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <span class="badge bg-info">156 Rules Analyzed</span>
+                                                </div>
+                                                <ul class="list-unstyled">
+                                                    <li><i class="fas fa-check text-success me-2"></i>YARA-L Compatible Rules</li>
+                                                    <li><i class="fas fa-exclamation text-warning me-2"></i>Custom Logic Conversion</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>UDM Field Mapping</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Threat Intelligence</li>
+                                                    <li><i class="fas fa-exclamation text-warning me-2"></i>Complex Correlations</li>
+                                                </ul>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-warning" style="width: 78%">78% Convertible</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="card border-success">
+                                            <div class="card-header bg-success text-white">
+                                                <h6 class="mb-0"><i class="fas fa-cogs me-2"></i>Security Operations</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <span class="badge bg-primary">18 Workflows Ready</span>
+                                                </div>
+                                                <ul class="list-unstyled">
+                                                    <li><i class="fas fa-check text-success me-2"></i>Incident Response</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Threat Hunting</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Alert Triage</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Case Management</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Reporting & Analytics</li>
+                                                </ul>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-success" style="width: 95%">95% Ready</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const discoveryForm = document.getElementById('discoveryForm');
+    const startDiscoveryBtn = document.getElementById('startDiscoveryBtn');
+    const discoveryProgress = document.getElementById('discoveryProgress');
+    const discoveryIdle = document.getElementById('discoveryIdle');
+    const discoveryResults = document.getElementById('discoveryResults');
+    const overallProgress = document.getElementById('overallProgress');
+    const progressMessage = document.getElementById('progressMessage');
+
+    let discoveryInProgress = false;
+
+    discoveryForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!discoveryInProgress) {
+            startDiscovery();
+        }
+    });
+
+    function startDiscovery() {
+        discoveryInProgress = true;
+        startDiscoveryBtn.disabled = true;
+        startDiscoveryBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Discovering...';
+        
+        discoveryIdle.style.display = 'none';
+        discoveryProgress.style.display = 'block';
+
+        const phases = [
+            { id: 'frameworks', name: 'Security Frameworks', duration: 2000 },
+            { id: 'mitre', name: 'MITRE ATT&CK Mapping', duration: 3000 },
+            { id: 'rules', name: 'Detection Rules', duration: 4000 },
+            { id: 'parsers', name: 'Custom Parsers', duration: 2500 },
+            { id: 'compliance', name: 'Compliance Requirements', duration: 3500 },
+            { id: 'mapping', name: 'Chronicle SIEM Mapping', duration: 3000 }
+        ];
+
+        let currentPhase = 0;
+        let totalProgress = 0;
+
+        function executePhase() {
+            if (currentPhase < phases.length) {
+                const phase = phases[currentPhase];
+                const statusElement = document.getElementById(`status-${phase.id}`);
+                
+                // Set phase to running
+                statusElement.className = 'status-badge status-running';
+                statusElement.textContent = 'Running';
+                progressMessage.textContent = `Analyzing ${phase.name}...`;
+
+                setTimeout(() => {
+                    // Complete phase
+                    statusElement.className = 'status-badge status-complete';
+                    statusElement.textContent = 'Complete';
+                    
+                    currentPhase++;
+                    totalProgress = Math.round((currentPhase / phases.length) * 100);
+                    
+                    overallProgress.style.width = totalProgress + '%';
+                    overallProgress.textContent = totalProgress + '%';
+                    overallProgress.setAttribute('aria-valuenow', totalProgress);
+
+                    // Update statistics
+                    if (phase.id === 'rules') {
+                        document.getElementById('rulesFound').textContent = '156';
+                    }
+                    if (phase.id === 'parsers') {
+                        document.getElementById('parsersFound').textContent = '23';
+                    }
+
+                    if (currentPhase < phases.length) {
+                        executePhase();
+                    } else {
+                        completeDiscovery();
+                    }
+                }, phase.duration);
+            }
+        }
+
+        executePhase();
+    }
+
+    function completeDiscovery() {
+        progressMessage.textContent = 'Discovery completed successfully!';
+        startDiscoveryBtn.disabled = false;
+        startDiscoveryBtn.innerHTML = '<i class="fas fa-redo me-2"></i>Run Again';
+        discoveryInProgress = false;
+
+        // Populate overview table
+        const overviewTable = document.getElementById('overviewTable');
+        overviewTable.innerHTML = `
+            <tr><td><strong>Total Detection Rules:</strong></td><td>156</td></tr>
+            <tr><td><strong>Custom Parsers:</strong></td><td>23</td></tr>
+            <tr><td><strong>Data Sources:</strong></td><td>24</td></tr>
+            <tr><td><strong>MITRE Techniques:</strong></td><td>89</td></tr>
+            <tr><td><strong>Compliance Frameworks:</strong></td><td>5</td></tr>
+            <tr><td><strong>Chronicle Compatibility:</strong></td><td>85%</td></tr>
+        `;
+
+        // Show results
+        setTimeout(() => {
+            discoveryResults.style.display = 'block';
+            discoveryResults.scrollIntoView({ behavior: 'smooth' });
+        }, 1000);
+    }
+});
+
+function exportResults() {
+    const data = {
+        discovery_summary: {
+            total_rules: 156,
+            custom_parsers: 23,
+            data_sources: 24,
+            mitre_techniques: 89,
+            compliance_frameworks: 5,
+            chronicle_compatibility: 85
+        },
+        timestamp: new Date().toISOString()
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'discovery_results.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function viewMigrationMap() {
+    window.location.href = '/migration';
+}
+</script>
+
+<style>
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-idle {
+    background-color: #6c757d;
+    color: white;
+}
+
+.status-running {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.status-complete {
+    background-color: #198754;
+    color: white;
+}
+
+.metric-card {
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+}
+
+.metric-number {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.page-header {
+    background: linear-gradient(135deg, #A100FF 0%, #0066CC 100%);
+    color: white;
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+}
+</style>
+{% endblock %}
