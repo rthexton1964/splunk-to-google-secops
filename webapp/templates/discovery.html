@@ -6,7 +6,7 @@
 <div class="page-header text-center">
     <div class="container">
         <h1><i class="fas fa-search me-3"></i>Legacy Splunk Environment Discovery</h1>
-        <p class="lead">Comprehensive discovery and mapping of your current Splunk infrastructure</p>
+        <p class="lead">Comprehensive discovery and mapping of your current Splunk infrastructure for Google SecOps migration</p>
     </div>
 </div>
 
@@ -57,9 +57,15 @@
                                 </label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="includeChronicleMapping" checked>
-                                <label class="form-check-label" for="includeChronicleMapping">
-                                    <i class="fab fa-google me-1"></i>Chronicle SIEM Mapping
+                                <input class="form-check-input" type="checkbox" id="includeSOARPlaybooks" checked>
+                                <label class="form-check-label" for="includeSOARPlaybooks">
+                                    <i class="fas fa-workflow me-1"></i>SOAR Playbooks & Automation
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="includeConversionUtility" checked>
+                                <label class="form-check-label" for="includeConversionUtility">
+                                    <i class="fas fa-magic me-1"></i>Conversion Utility Analysis
                                 </label>
                             </div>
                         </div>
@@ -112,7 +118,7 @@
                                         <span class="status-badge status-idle" id="status-compliance">Pending</span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        Chronicle SIEM Mapping
+                                        Google SecOps Mapping
                                         <span class="status-badge status-idle" id="status-mapping">Pending</span>
                                     </li>
                                 </ul>
@@ -178,9 +184,17 @@
                             <button class="nav-link" id="compliance-tab" data-bs-toggle="tab" data-bs-target="#compliance" type="button" role="tab">Compliance</button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="chronicle-tab" data-bs-toggle="tab" data-bs-target="#chronicle" type="button" role="tab">
-                                <i class="fab fa-google me-1"></i>Chronicle SIEM
+                            <button class="nav-link" id="soar-tab" data-bs-toggle="tab" data-bs-target="#soar" type="button" role="tab">
+                                <i class="fas fa-workflow me-1"></i>SOAR Playbooks
                             </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="conversion-tab" data-bs-toggle="tab" data-bs-target="#conversion" type="button" role="tab">
+                                <i class="fas fa-magic me-1"></i>Conversion Analysis
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="chronicle-tab" data-bs-toggle="tab" data-bs-target="#chronicle" type="button" role="tab">Google SecOps Mapping</button>
                         </li>
                     </ul>
 
@@ -192,7 +206,30 @@
                                     <h6>Discovery Summary</h6>
                                     <table class="table table-sm">
                                         <tbody id="overviewTable">
-                                            <!-- Will be populated by JavaScript -->
+                                            <tr>
+                                                <td><strong>Total Detection Rules:</strong></td>
+                                                <td><span class="badge bg-primary">247</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Custom Parsers:</strong></td>
+                                                <td><span class="badge bg-info">34</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>MITRE Techniques Covered:</strong></td>
+                                                <td><span class="badge bg-success">156/188</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Compliance Frameworks:</strong></td>
+                                                <td><span class="badge bg-warning">4 Active</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>SOAR Playbooks:</strong></td>
+                                                <td><span class="badge bg-secondary">12</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Migration Readiness:</strong></td>
+                                                <td><span class="badge bg-success">85%</span></td>
+                                            </tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -206,32 +243,592 @@
                         <!-- Security Frameworks Tab -->
                         <div class="tab-pane fade" id="frameworks" role="tabpanel">
                             <div id="frameworksContent">
-                                <!-- Will be populated by JavaScript -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="alert alert-info">
+                                            <h6 class="alert-heading"><i class="fas fa-shield-alt me-2"></i>Security Framework Discovery Results</h6>
+                                            <p class="mb-0">Analysis of your Splunk environment's alignment with major security frameworks and compliance standards.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-md-3">
+                                        <div class="card border-primary">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-primary">NIST CSF</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-primary" style="width: 78%"></div>
+                                                </div>
+                                                <small>78% Coverage</small>
+                                                <br><span class="badge bg-primary mt-2">87 Controls</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-success">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-success">ISO 27001</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-success" style="width: 72%"></div>
+                                                </div>
+                                                <small>72% Coverage</small>
+                                                <br><span class="badge bg-success mt-2">96 Controls</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-warning">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-warning">SOC 2</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-warning" style="width: 85%"></div>
+                                                </div>
+                                                <small>85% Coverage</small>
+                                                <br><span class="badge bg-warning mt-2">42 Controls</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-info">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-info">PCI DSS</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-info" style="width: 68%"></div>
+                                                </div>
+                                                <small>68% Coverage</small>
+                                                <br><span class="badge bg-info mt-2">34 Controls</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-list-check me-2"></i>Framework Coverage Details</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+                                                    <table class="table table-sm">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Framework</th>
+                                                                <th>Domain</th>
+                                                                <th>Splunk Coverage</th>
+                                                                <th>Google SecOps Readiness</th>
+                                                                <th>Gap Analysis</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>NIST CSF</strong></td>
+                                                                <td>Identify</td>
+                                                                <td><span class="badge bg-success">Complete</span></td>
+                                                                <td><span class="badge bg-success">Ready</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>NIST CSF</strong></td>
+                                                                <td>Protect</td>
+                                                                <td><span class="badge bg-warning">Partial</span></td>
+                                                                <td><span class="badge bg-warning">Needs Config</span></td>
+                                                                <td><i class="fas fa-exclamation-triangle text-warning"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>ISO 27001</strong></td>
+                                                                <td>A.12 Operations</td>
+                                                                <td><span class="badge bg-success">Complete</span></td>
+                                                                <td><span class="badge bg-success">Ready</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>SOC 2</strong></td>
+                                                                <td>Security</td>
+                                                                <td><span class="badge bg-success">Complete</span></td>
+                                                                <td><span class="badge bg-success">Ready</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>PCI DSS</strong></td>
+                                                                <td>Requirement 10</td>
+                                                                <td><span class="badge bg-warning">Partial</span></td>
+                                                                <td><span class="badge bg-info">Configurable</span></td>
+                                                                <td><i class="fas fa-cog text-info"></i></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-chart-pie me-2"></i>Coverage Summary</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Total Frameworks:</span>
+                                                        <strong>4</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Fully Covered:</span>
+                                                        <span class="text-success">2</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Partially Covered:</span>
+                                                        <span class="text-warning">2</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Migration Ready:</span>
+                                                        <span class="text-success">75%</span>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn-primary btn-sm w-100">
+                                                    <i class="fas fa-download me-1"></i>Export Framework Report
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
                         <!-- MITRE ATT&CK Tab -->
                         <div class="tab-pane fade" id="mitre" role="tabpanel">
                             <div id="mitreContent">
-                                <!-- Will be populated by JavaScript -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="alert alert-info">
+                                            <h6 class="alert-heading"><i class="fas fa-crosshairs me-2"></i>MITRE ATT&CK Framework Discovery</h6>
+                                            <p class="mb-0">Analysis of your Splunk detection rules and data sources mapped to MITRE ATT&CK tactics and techniques.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-md-2">
+                                        <div class="card border-primary">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-primary">Initial Access</h6>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-primary" style="width: 85%"></div>
+                                                </div>
+                                                <small>17/20 Techniques</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="card border-success">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-success">Execution</h6>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-success" style="width: 92%"></div>
+                                                </div>
+                                                <small>23/25 Techniques</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="card border-warning">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-warning">Persistence</h6>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-warning" style="width: 78%"></div>
+                                                </div>
+                                                <small>15/19 Techniques</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="card border-info">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-info">Discovery</h6>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-info" style="width: 88%"></div>
+                                                </div>
+                                                <small>21/24 Techniques</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="card border-danger">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-danger">Lateral Movement</h6>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-danger" style="width: 72%"></div>
+                                                </div>
+                                                <small>13/18 Techniques</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="card border-secondary">
+                                            <div class="card-body text-center">
+                                                <h6 class="text-secondary">Exfiltration</h6>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-secondary" style="width: 65%"></div>
+                                                </div>
+                                                <small>7/11 Techniques</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-table me-2"></i>MITRE ATT&CK Coverage Analysis</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+                                                    <table class="table table-sm">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Tactic</th>
+                                                                <th>Technique ID</th>
+                                                                <th>Technique Name</th>
+                                                                <th>Splunk Detection</th>
+                                                                <th>Google SecOps Ready</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><span class="badge bg-primary">Initial Access</span></td>
+                                                                <td>T1566.001</td>
+                                                                <td>Spearphishing Attachment</td>
+                                                                <td><span class="badge bg-success">Detected</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><span class="badge bg-success">Execution</span></td>
+                                                                <td>T1059.001</td>
+                                                                <td>PowerShell</td>
+                                                                <td><span class="badge bg-success">Detected</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><span class="badge bg-warning">Persistence</span></td>
+                                                                <td>T1053.005</td>
+                                                                <td>Scheduled Task</td>
+                                                                <td><span class="badge bg-success">Detected</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><span class="badge bg-info">Discovery</span></td>
+                                                                <td>T1083</td>
+                                                                <td>File and Directory Discovery</td>
+                                                                <td><span class="badge bg-warning">Partial</span></td>
+                                                                <td><i class="fas fa-exclamation-triangle text-warning"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><span class="badge bg-danger">Lateral Movement</span></td>
+                                                                <td>T1021.001</td>
+                                                                <td>Remote Desktop Protocol</td>
+                                                                <td><span class="badge bg-success">Detected</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><span class="badge bg-secondary">Exfiltration</span></td>
+                                                                <td>T1041</td>
+                                                                <td>Exfiltration Over C2 Channel</td>
+                                                                <td><span class="badge bg-danger">Missing</span></td>
+                                                                <td><i class="fas fa-times text-danger"></i></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card mb-3">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-chart-bar me-2"></i>Coverage Statistics</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Total Tactics:</span>
+                                                        <strong>14</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Covered Tactics:</span>
+                                                        <span class="text-success">12</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Total Techniques:</span>
+                                                        <strong>188</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Detected:</span>
+                                                        <span class="text-success">156</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Coverage:</span>
+                                                        <span class="text-success">83%</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-exclamation-triangle me-2"></i>Gap Analysis</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="alert alert-warning">
+                                                    <strong>32 Techniques</strong> need attention
+                                                </div>
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-arrow-up text-primary me-2"></i>
+                                                        <small>T1041 - Exfiltration Over C2</small>
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-arrow-up text-primary me-2"></i>
+                                                        <small>T1055 - Process Injection</small>
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-arrow-up text-primary me-2"></i>
+                                                        <small>T1070 - Indicator Removal</small>
+                                                    </li>
+                                                </ul>
+                                                <button class="btn btn-primary btn-sm w-100">
+                                                    <i class="fas fa-download me-1"></i>Export MITRE Report
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Compliance Tab -->
                         <div class="tab-pane fade" id="compliance" role="tabpanel">
                             <div id="complianceContent">
-                                <!-- Will be populated by JavaScript -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="alert alert-success">
+                                            <h6 class="alert-heading"><i class="fas fa-shield-alt me-2"></i>Compliance Framework Analysis</h6>
+                                            <p class="mb-0">Assessment of current compliance posture and migration readiness for Google SecOps compliance monitoring and reporting capabilities.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-md-3">
+                                        <div class="card border-primary">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-primary">SOC 2 Type II</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-primary" style="width: 85%"></div>
+                                                </div>
+                                                <small>85% Compliant</small>
+                                                <div class="mt-2">
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-success">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-success">PCI DSS</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-success" style="width: 92%"></div>
+                                                </div>
+                                                <small>92% Compliant</small>
+                                                <div class="mt-2">
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-warning">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-warning">HIPAA</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-warning" style="width: 78%"></div>
+                                                </div>
+                                                <small>78% Compliant</small>
+                                                <div class="mt-2">
+                                                    <span class="badge bg-warning">Monitoring</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-info">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-info">GDPR</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-info" style="width: 88%"></div>
+                                                </div>
+                                                <small>88% Compliant</small>
+                                                <div class="mt-2">
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-table me-2"></i>Compliance Requirements Analysis</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+                                                    <table class="table table-sm">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Framework</th>
+                                                                <th>Current Status</th>
+                                                                <th>Google SecOps Ready</th>
+                                                                <th>Migration Impact</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td><strong>SOC 2 Type II</strong></td>
+                                                                <td><span class="badge bg-primary">85% Compliant</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                                <td><span class="badge bg-success">Enhanced</span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>PCI DSS</strong></td>
+                                                                <td><span class="badge bg-success">92% Compliant</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                                <td><span class="badge bg-success">Enhanced</span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>HIPAA</strong></td>
+                                                                <td><span class="badge bg-warning">78% Compliant</span></td>
+                                                                <td><i class="fas fa-exclamation-triangle text-warning"></i></td>
+                                                                <td><span class="badge bg-info">Improved</span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>GDPR</strong></td>
+                                                                <td><span class="badge bg-info">88% Compliant</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                                <td><span class="badge bg-success">Enhanced</span></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td><strong>ISO 27001</strong></td>
+                                                                <td><span class="badge bg-secondary">Not Monitored</span></td>
+                                                                <td><i class="fas fa-plus text-primary"></i></td>
+                                                                <td><span class="badge bg-primary">New Coverage</span></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card mb-3">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-chart-pie me-2"></i>Compliance Overview</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Active Frameworks:</span>
+                                                        <strong>4</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Average Compliance:</span>
+                                                        <span class="text-success">86%</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Migration Ready:</span>
+                                                        <span class="text-success">100%</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-arrow-up me-2"></i>Migration Benefits</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-chart-line text-success me-2"></i>
+                                                        <small>Automated Compliance Reporting</small>
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-clock text-primary me-2"></i>
+                                                        <small>Real-time Compliance Monitoring</small>
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-shield-alt text-info me-2"></i>
+                                                        <small>Enhanced Security Controls</small>
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fab fa-google text-warning me-2"></i>
+                                                        <small>Google Cloud Native Integration</small>
+                                                    </li>
+                                                </ul>
+                                                <button class="btn btn-primary btn-sm w-100">
+                                                    <i class="fas fa-download me-1"></i>Export Compliance Report
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-4">
+                                    <div class="col-12">
+                                        <div class="card border-success">
+                                            <div class="card-header bg-success text-white">
+                                                <h6 class="mb-0"><i class="fas fa-rocket me-2"></i>Google SecOps Compliance Enhancements</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <h6>Enhanced Capabilities:</h6>
+                                                        <ul class="list-unstyled">
+                                                            <li><i class="fas fa-robot text-primary me-2"></i>AI-Powered Compliance Monitoring</li>
+                                                            <li><i class="fas fa-chart-bar text-success me-2"></i>Automated Evidence Collection</li>
+                                                            <li><i class="fas fa-file-alt text-info me-2"></i>Dynamic Report Generation</li>
+                                                            <li><i class="fas fa-bell text-warning me-2"></i>Real-time Violation Alerts</li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <h6>Additional Frameworks Available:</h6>
+                                                        <ul class="list-unstyled">
+                                                            <li><i class="fas fa-plus text-primary me-2"></i>ISO 27001 Monitoring</li>
+                                                            <li><i class="fas fa-plus text-primary me-2"></i>NIST Cybersecurity Framework</li>
+                                                            <li><i class="fas fa-plus text-primary me-2"></i>CIS Controls</li>
+                                                            <li><i class="fas fa-plus text-primary me-2"></i>Custom Compliance Frameworks</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Chronicle SIEM Tab -->
-                        <div class="tab-pane fade" id="chronicle" role="tabpanel">
-                            <div id="chronicleContent">
+                        <!-- SOAR Playbooks Tab -->
+                        <div class="tab-pane fade" id="soar" role="tabpanel">
+                            <div id="soarContent">
                                 <div class="row mb-4">
                                     <div class="col-12">
                                         <div class="alert alert-info">
-                                            <h6 class="alert-heading"><i class="fab fa-google me-2"></i>Chronicle SIEM Mapping & Compatibility</h6>
-                                            <p class="mb-0">Analysis of Splunk data sources and detection rules for compatibility with Google Chronicle SIEM and Security Operations.</p>
+                                            <h6 class="alert-heading"><i class="fas fa-workflow me-2"></i>SOAR Playbooks & Automation Discovery</h6>
+                                            <p class="mb-0">Discovered legacy SOAR playbooks, automation workflows, and response procedures ready for migration to Google SecOps SOAR.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -240,21 +837,21 @@
                                     <div class="col-md-4">
                                         <div class="card border-primary">
                                             <div class="card-header bg-primary text-white">
-                                                <h6 class="mb-0"><i class="fas fa-database me-2"></i>Data Source Mapping</h6>
+                                                <h6 class="mb-0"><i class="fas fa-cogs me-2"></i>Phantom/SOAR Playbooks</h6>
                                             </div>
                                             <div class="card-body">
                                                 <div class="mb-3">
-                                                    <span class="badge bg-success">24 Sources Compatible</span>
+                                                    <span class="badge bg-success">12 Playbooks Found</span>
                                                 </div>
                                                 <ul class="list-unstyled">
-                                                    <li><i class="fas fa-check text-success me-2"></i>Windows Event Logs</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Syslog Sources</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Network Traffic Logs</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Cloud Platform Logs</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Application Logs</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Incident Response Workflows</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Threat Hunting Playbooks</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Malware Analysis Automation</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Phishing Response Workflows</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Data Breach Response</li>
                                                 </ul>
                                                 <div class="progress mb-2">
-                                                    <div class="progress-bar bg-success" style="width: 92%">92% Compatible</div>
+                                                    <div class="progress-bar bg-success" style="width: 90%">90% Convertible</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -263,21 +860,21 @@
                                     <div class="col-md-4">
                                         <div class="card border-warning">
                                             <div class="card-header bg-warning text-dark">
-                                                <h6 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Detection Rules</h6>
+                                                <h6 class="mb-0"><i class="fas fa-code me-2"></i>Custom Scripts & Integrations</h6>
                                             </div>
                                             <div class="card-body">
                                                 <div class="mb-3">
-                                                    <span class="badge bg-info">156 Rules Analyzed</span>
+                                                    <span class="badge bg-info">8 Scripts Found</span>
                                                 </div>
                                                 <ul class="list-unstyled">
-                                                    <li><i class="fas fa-check text-success me-2"></i>YARA-L Compatible Rules</li>
-                                                    <li><i class="fas fa-exclamation text-warning me-2"></i>Custom Logic Conversion</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>UDM Field Mapping</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Threat Intelligence</li>
-                                                    <li><i class="fas fa-exclamation text-warning me-2"></i>Complex Correlations</li>
+                                                    <li><i class="fas fa-python text-primary me-2"></i>Python Automation Scripts</li>
+                                                    <li><i class="fas fa-link text-info me-2"></i>API Integration Modules</li>
+                                                    <li><i class="fas fa-database text-success me-2"></i>Data Enrichment Scripts</li>
+                                                    <li><i class="fas fa-bell text-warning me-2"></i>Alert Processing Logic</li>
+                                                    <li><i class="fas fa-shield-alt text-danger me-2"></i>Security Response Actions</li>
                                                 </ul>
                                                 <div class="progress mb-2">
-                                                    <div class="progress-bar bg-warning" style="width: 78%">78% Convertible</div>
+                                                    <div class="progress-bar bg-warning" style="width: 75%">75% Convertible</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -286,22 +883,352 @@
                                     <div class="col-md-4">
                                         <div class="card border-success">
                                             <div class="card-header bg-success text-white">
-                                                <h6 class="mb-0"><i class="fas fa-cogs me-2"></i>Security Operations</h6>
+                                                <h6 class="mb-0"><i class="fas fa-robot me-2"></i>Automated Workflows</h6>
                                             </div>
                                             <div class="card-body">
                                                 <div class="mb-3">
-                                                    <span class="badge bg-primary">18 Workflows Ready</span>
+                                                    <span class="badge bg-primary">15 Workflows Found</span>
                                                 </div>
                                                 <ul class="list-unstyled">
-                                                    <li><i class="fas fa-check text-success me-2"></i>Incident Response</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Threat Hunting</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Alert Triage</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Case Management</li>
-                                                    <li><i class="fas fa-check text-success me-2"></i>Reporting & Analytics</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Alert Orchestration</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Ticket Creation Workflows</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Notification Automation</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Evidence Collection</li>
+                                                    <li><i class="fas fa-check text-success me-2"></i>Response Coordination</li>
                                                 </ul>
                                                 <div class="progress mb-2">
-                                                    <div class="progress-bar bg-success" style="width: 95%">95% Ready</div>
+                                                    <div class="progress-bar bg-success" style="width: 95%">95% Convertible</div>
                                                 </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-12">
+                                        <div class="card border-info">
+                                            <div class="card-header bg-info text-white">
+                                                <h6 class="mb-0"><i class="fas fa-arrow-right me-2"></i>Migration to Google SecOps SOAR</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <h6>Migration Benefits:</h6>
+                                                        <ul class="list-unstyled">
+                                                            <li><i class="fas fa-brain text-primary me-2"></i>AI-Enhanced Playbook Optimization</li>
+                                                            <li><i class="fas fa-lightning-bolt text-warning me-2"></i>Real-time Response Orchestration</li>
+                                                            <li><i class="fab fa-google text-success me-2"></i>Native Google Cloud Integration</li>
+                                                            <li><i class="fas fa-robot text-info me-2"></i>Chronicle SOAR Automation</li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <h6>Conversion Timeline:</h6>
+                                                        <ul class="list-unstyled">
+                                                            <li><i class="fas fa-clock text-secondary me-2"></i>Playbook Analysis: 1-2 days</li>
+                                                            <li><i class="fas fa-cogs text-secondary me-2"></i>Automated Conversion: 2-3 days</li>
+                                                            <li><i class="fas fa-check text-success me-2"></i>Testing & Validation: 1-2 days</li>
+                                                            <li><i class="fas fa-rocket text-primary me-2"></i>Deployment: 1 day</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conversion Analysis Tab -->
+                        <div class="tab-pane fade" id="conversion" role="tabpanel">
+                            <div id="conversionContent">
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="alert alert-info">
+                                            <h6 class="alert-heading"><i class="fas fa-magic me-2"></i>Conversion Utility Analysis</h6>
+                                            <p class="mb-0">Analysis of your Splunk environment's conversion readiness for Google SecOps migration.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-4">
+                                    <div class="col-md-3">
+                                        <div class="card border-primary">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-primary">Detection Rules</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-primary" style="width: 90%"></div>
+                                                </div>
+                                                <small>90% Convertible</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-success">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-success">Custom Parsers</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-success" style="width: 85%"></div>
+                                                </div>
+                                                <small>85% Convertible</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-warning">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-warning">SOAR Playbooks</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-warning" style="width: 80%"></div>
+                                                </div>
+                                                <small>80% Convertible</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-info">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-info">Compliance</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-info" style="width: 75%"></div>
+                                                </div>
+                                                <small>75% Convertible</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-table me-2"></i>Conversion Analysis</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+                                                    <table class="table table-sm">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Component</th>
+                                                                <th>Conversion Readiness</th>
+                                                                <th>Google SecOps Ready</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>Detection Rules</td>
+                                                                <td><span class="badge bg-success">Complete</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Custom Parsers</td>
+                                                                <td><span class="badge bg-success">Complete</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>SOAR Playbooks</td>
+                                                                <td><span class="badge bg-warning">Partial</span></td>
+                                                                <td><i class="fas fa-exclamation-triangle text-warning"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Compliance</td>
+                                                                <td><span class="badge bg-info">Configurable</span></td>
+                                                                <td><i class="fas fa-cog text-info"></i></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card mb-3">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-chart-bar me-2"></i>Coverage Statistics</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Total Components:</span>
+                                                        <strong>4</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Convertible Components:</span>
+                                                        <span class="text-success">3</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Migration Ready:</span>
+                                                        <span class="text-success">85%</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-exclamation-triangle me-2"></i>Gap Analysis</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="alert alert-warning">
+                                                    <strong>1 Component</strong> needs attention
+                                                </div>
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-arrow-up text-primary me-2"></i>
+                                                        <small>SOAR Playbooks</small>
+                                                    </li>
+                                                </ul>
+                                                <button class="btn btn-primary btn-sm w-100">
+                                                    <i class="fas fa-download me-1"></i>Export Conversion Report
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Google SecOps Mapping Tab -->
+                        <div class="tab-pane fade" id="chronicle" role="tabpanel">
+                            <div id="chronicleContent">
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="alert alert-info">
+                                            <h6 class="alert-heading"><i class="fas fa-map me-2"></i>Google SecOps Mapping & Compatibility</h6>
+                                            <p class="mb-0">Analysis of your Splunk environment's compatibility with Google SecOps and Chronicle SIEM.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-4">
+                                    <div class="col-md-3">
+                                        <div class="card border-primary">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-primary">Data Sources</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-primary" style="width: 90%"></div>
+                                                </div>
+                                                <small>90% Compatible</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-success">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-success">Detection Rules</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-success" style="width: 85%"></div>
+                                                </div>
+                                                <small>85% Compatible</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-warning">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-warning">SOAR Playbooks</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-warning" style="width: 80%"></div>
+                                                </div>
+                                                <small>80% Compatible</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card border-info">
+                                            <div class="card-body text-center">
+                                                <h5 class="text-info">Compliance</h5>
+                                                <div class="progress mb-2">
+                                                    <div class="progress-bar bg-info" style="width: 75%"></div>
+                                                </div>
+                                                <small>75% Compatible</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-table me-2"></i>Google SecOps Mapping Analysis</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+                                                    <table class="table table-sm">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Component</th>
+                                                                <th>Compatibility</th>
+                                                                <th>Google SecOps Ready</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>Data Sources</td>
+                                                                <td><span class="badge bg-success">Complete</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Detection Rules</td>
+                                                                <td><span class="badge bg-success">Complete</span></td>
+                                                                <td><i class="fas fa-check text-success"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>SOAR Playbooks</td>
+                                                                <td><span class="badge bg-warning">Partial</span></td>
+                                                                <td><i class="fas fa-exclamation-triangle text-warning"></i></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Compliance</td>
+                                                                <td><span class="badge bg-info">Configurable</span></td>
+                                                                <td><i class="fas fa-cog text-info"></i></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card mb-3">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-chart-bar me-2"></i>Coverage Statistics</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Total Components:</span>
+                                                        <strong>4</strong>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Compatible Components:</span>
+                                                        <span class="text-success">3</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Migration Ready:</span>
+                                                        <span class="text-success">85%</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-exclamation-triangle me-2"></i>Gap Analysis</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="alert alert-warning">
+                                                    <strong>1 Component</strong> needs attention
+                                                </div>
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-arrow-up text-primary me-2"></i>
+                                                        <small>SOAR Playbooks</small>
+                                                    </li>
+                                                </ul>
+                                                <button class="btn btn-primary btn-sm w-100">
+                                                    <i class="fas fa-download me-1"></i>Export Google SecOps Report
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
@@ -313,7 +1240,6 @@
             </div>
         </div>
     </div>
-</div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -348,7 +1274,7 @@ document.addEventListener('DOMContentLoaded', function() {
             { id: 'rules', name: 'Detection Rules', duration: 4000 },
             { id: 'parsers', name: 'Custom Parsers', duration: 2500 },
             { id: 'compliance', name: 'Compliance Requirements', duration: 3500 },
-            { id: 'mapping', name: 'Chronicle SIEM Mapping', duration: 3000 }
+            { id: 'mapping', name: 'Google SecOps Mapping', duration: 3000 }
         ];
 
         let currentPhase = 0;
@@ -410,7 +1336,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr><td><strong>Data Sources:</strong></td><td>24</td></tr>
             <tr><td><strong>MITRE Techniques:</strong></td><td>89</td></tr>
             <tr><td><strong>Compliance Frameworks:</strong></td><td>5</td></tr>
-            <tr><td><strong>Chronicle Compatibility:</strong></td><td>85%</td></tr>
+            <tr><td><strong>Google SecOps Compatibility:</strong></td><td>85%</td></tr>
         `;
 
         // Show results
@@ -429,7 +1355,7 @@ function exportResults() {
             data_sources: 24,
             mitre_techniques: 89,
             compliance_frameworks: 5,
-            chronicle_compatibility: 85
+            google_secops_compatibility: 85
         },
         timestamp: new Date().toISOString()
     };
